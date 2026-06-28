@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Aniversário, Hiago</title>
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --panel: #ffffff;
+      --ink: #1e1d20;
+      --muted: #6d6872;
+      --line: #e7e0d6;
+      --soft: #f3eee6;
+      --gold: #c99a3d;
+      --gold-light: #f2d38b;
+      --rose: #e8777a;
+      --mint: #72b8a2;
+      --blue: #8aa9d6;
+      --shadow: 0 18px 50px rgba(45, 38, 28, 0.12);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(201, 154, 61, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(201, 154, 61, 0.05) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+      overflow: hidden;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .app {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .line-wave {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 154, 61, 0.34), transparent);
+      animation: driftLine 12s linear infinite;
+    }
+
+    .line-wave:nth-child(1) {
+      top: 18%;
+    }
+
+    .line-wave:nth-child(2) {
+      top: 48%;
+      animation-delay: -4s;
+    }
+
+    .line-wave:nth-child(3) {
+      top: 78%;
+      animation-delay: -8s;
+    }
+
+    @keyframes driftLine {
+      0% {
+        transform: translateX(-16%) rotate(-2deg);
+      }
+      50% {
+        transform: translateX(12%) rotate(2deg);
+      }
+      100% {
+        transform: translateX(-16%) rotate(-2deg);
+      }
+    }
+
+    .float-balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 46px;
+      height: 58px;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--balloon-color);
+      box-shadow: inset -8px -12px 18px rgba(0, 0, 0, 0.12);
+      opacity: 0.62;
+      animation: floatUp var(--time) linear infinite;
+    }
+
+    .float-balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 58px;
+      width: 1px;
+      height: 52px;
+      background: rgba(30, 29, 32, 0.20);
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) translateX(0) rotate(-3deg);
+      }
+      to {
+        transform: translateY(-120vh) translateX(34px) rotate(5deg);
+      }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .topbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px clamp(16px, 4vw, 38px);
+      background: rgba(251, 250, 247, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(231, 224, 214, 0.82);
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .progress-shell {
+      height: 8px;
+      background: rgba(30, 29, 32, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 16.66%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--mint));
+      transition: width 280ms ease;
+    }
+
+    .phase-count {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .phase {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      min-height: 100vh;
+      padding: 98px 18px 30px;
+      overflow-y: auto;
+    }
+
+    .phase.active {
+      display: grid;
+      place-items: center;
+      animation: phaseIn 420ms ease both;
+    }
+
+    @keyframes phaseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stage {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .kicker {
+      margin: 0 0 16px;
+      color: var(--gold);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      font-size: 5.8rem;
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: 3.1rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.14rem;
+      line-height: 1.75;
+      font-weight: 650;
+    }
+
+    .typing {
+      min-height: 6.2em;
+    }
+
+    .typing::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 4px;
+      vertical-align: -0.16em;
+      background: var(--gold);
+      animation: blink 900ms steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .side-card,
+    .paper,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .side-card {
+      padding: 24px;
+    }
+
+    .side-card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 750;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      background: var(--ink);
+      font-weight: 900;
+      box-shadow: 0 14px 28px rgba(30, 29, 32, 0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(30, 29, 32, 0.22);
+    }
+
+    .btn.secondary {
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .btn.gold {
+      color: var(--ink);
+      background: var(--gold-light);
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(30, 29, 32, 0.10);
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .paper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .paper p {
+      color: #3f3b43;
+      font-size: 1.06rem;
+      line-height: 1.9;
+    }
+
+    .letter-lines {
+      display: grid;
+      gap: 16px;
+    }
+
+    .letter-line {
+      display: none;
+      padding-left: 18px;
+      border-left: 3px solid var(--gold);
+      animation: textIn 300ms ease both;
+    }
+
+    .letter-line.visible {
+      display: block;
+    }
+
+    @keyframes textIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.62fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .cake-area {
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .cake {
+      position: relative;
+      width: min(560px, 90vw);
+      height: 360px;
+    }
+
+    .plate {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 18px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #ded8cc, #ffffff, #d9d0c4);
+      box-shadow: 0 22px 34px rgba(30, 29, 32, 0.12);
+    }
+
+    .cake-base {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 46px;
+      height: 210px;
+      border-radius: 24px 24px 12px 12px;
+      background:
+        linear-gradient(180deg, #fff7e8 0 30%, #d7a84f 30% 33%, #fffdf8 33% 58%, #e9999b 58% 62%, #f8e9d0 62% 100%);
+      box-shadow: inset 0 -16px 28px rgba(30, 29, 32, 0.08), 0 22px 48px rgba(30, 29, 32, 0.14);
+      overflow: hidden;
+    }
+
+    .cake-base::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 58px;
+      background:
+        radial-gradient(circle at 12% 0, #ffffff 0 24px, transparent 25px),
+        radial-gradient(circle at 30% 0, #ffffff 0 28px, transparent 29px),
+        radial-gradient(circle at 50% 0, #ffffff 0 24px, transparent 25px),
+        radial-gradient(circle at 70% 0, #ffffff 0 30px, transparent 31px),
+        radial-gradient(circle at 88% 0, #ffffff 0 24px, transparent 25px),
+        linear-gradient(#ffffff, #ffffff);
+    }
+
+    .candles {
+      position: absolute;
+      left: 50%;
+      top: 70px;
+      width: min(390px, 74vw);
+      display: flex;
+      justify-content: space-between;
+      transform: translateX(-50%);
+    }
+
+    .candle {
+      position: relative;
+      width: 32px;
+      height: 88px;
+      border-radius: 8px 8px 4px 4px;
+      background:
+        repeating-linear-gradient(135deg, #ffffff 0 10px, var(--stripe) 10px 20px);
+      box-shadow: inset -5px 0 0 rgba(30, 29, 32, 0.08);
+    }
+
+    .flame {
+      position: absolute;
+      left: 50%;
+      top: -32px;
+      width: 24px;
+      height: 34px;
+      border-radius: 50% 50% 46% 46%;
+      background: radial-gradient(circle at 50% 68%, #fff8ba 0 22%, #efb23b 23% 60%, #dc6b48 61% 100%);
+      filter: drop-shadow(0 0 12px rgba(239, 178, 59, 0.65));
+      transform: translateX(-50%);
+      animation: flameDance 720ms ease-in-out infinite alternate;
+    }
+
+    @keyframes flameDance {
+      from {
+        transform: translateX(-50%) rotate(-5deg) scaleY(0.92);
+      }
+      to {
+        transform: translateX(-50%) rotate(6deg) scaleY(1.08);
+      }
+    }
+
+    .candle.out .flame {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px) scale(0.25);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .status-box {
+      padding: 26px;
+    }
+
+    .status-box p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .small-meter {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(30, 29, 32, 0.08);
+      margin: 18px 0 0;
+    }
+
+    .small-meter span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--mint));
+      transition: width 220ms ease;
+    }
+
+    .balloon-game {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 460px;
+      align-content: center;
+    }
+
+    .pop-balloon {
+      position: relative;
+      min-height: 185px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 14px 32px rgba(30, 29, 32, 0.08);
+    }
+
+    .pop-balloon span {
+      width: 72px;
+      height: 90px;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--balloon);
+      box-shadow: inset -10px -14px 20px rgba(0, 0, 0, 0.12);
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .pop-balloon span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: calc(50% + 45px);
+      width: 1px;
+      height: 48px;
+      background: rgba(30, 29, 32, 0.20);
+    }
+
+    .pop-balloon:hover span,
+    .pop-balloon:focus-visible span {
+      transform: translateY(-6px);
+    }
+
+    .pop-balloon.done span {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+
+    .pop-balloon.done::after {
+      content: attr(data-message);
+      padding: 18px;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      animation: textIn 220ms ease both;
+    }
+
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .reveal-card {
+      min-height: 190px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      box-shadow: 0 14px 34px rgba(30, 29, 32, 0.08);
+      text-align: left;
+    }
+
+    .reveal-card strong {
+      color: var(--gold);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .reveal-card p {
+      min-height: 5em;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .reveal-card.locked p {
+      color: rgba(109, 104, 114, 0.55);
+    }
+
+    .final-stage {
+      text-align: center;
+    }
+
+    .final-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+    }
+
+    .final-card p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 30;
+      width: min(520px, calc(100vw - 28px));
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      background: rgba(30, 29, 32, 0.94);
+      box-shadow: 0 16px 40px rgba(30, 29, 32, 0.22);
+      font-weight: 750;
+      line-height: 1.45;
+      transform: translate(-50%, 150%);
+      transition: transform 220ms ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    .click-heart {
+      position: fixed;
+      z-index: 22;
+      pointer-events: none;
+      width: 14px;
+      height: 14px;
+      transform: rotate(45deg);
+      background: var(--heart);
+      animation: heartFloat 760ms ease-out forwards;
+    }
+
+    .click-heart::before,
+    .click-heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .click-heart::before {
+      left: -7px;
+    }
+
+    .click-heart::after {
+      top: -7px;
+    }
+
+    @keyframes heartFloat {
+      to {
+        opacity: 0;
+        transform: translateY(-54px) rotate(45deg) scale(0.5);
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .app {
+        overflow: visible;
+      }
+
+      .phase.active {
+        position: relative;
+      }
+
+      .hero-stage,
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .phase {
+        overflow-y: visible;
+      }
+
+      h1 {
+        font-size: 3.65rem;
+      }
+
+      h2 {
+        font-size: 2.45rem;
+      }
+
+      .balloon-game,
+      .reveal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .phase {
+        padding-top: 148px;
+      }
+
+      h1 {
+        font-size: 2.85rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .paper,
+      .final-card {
+        padding: 24px;
+      }
+
+      .balloon-game,
+      .reveal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        display: grid;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .cake-area {
+        min-height: 410px;
+      }
+
+      .cake {
+        height: 310px;
+      }
+
+      .cake-base {
+        left: 4%;
+        right: 4%;
+      }
+
+      .candles {
+        top: 60px;
+      }
+
+      .candle {
+        width: 25px;
+        height: 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="animated-bg" aria-hidden="true">
+      <div class="line-wave"></div>
+      <div class="line-wave"></div>
+      <div class="line-wave"></div>
+      <i class="float-balloon" style="left:8%; --balloon-color:#f0c978; --time:18s;"></i>
+      <i class="float-balloon" style="left:22%; --balloon-color:#d98c8e; --time:24s;"></i>
+      <i class="float-balloon" style="left:68%; --balloon-color:#8fc7b6; --time:21s;"></i>
+      <i class="float-balloon" style="left:86%; --balloon-color:#9db5da; --time:26s;"></i>
+    </div>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <div class="brand">Hiago</div>
+      <div class="progress-shell" aria-label="Progresso da surpresa">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="phase-count" id="phaseCount">Fase 1 de 6</div>
+    </header>
+
+    <main>
+      <section class="phase active" data-phase="0" aria-label="Capa">
+        <div class="stage hero-stage">
+          <div>
+            <p class="kicker">Feliz aniversário</p>
+            <h1>Hoje é dia do Hiago.</h1>
+            <p class="lead typing" id="typingText"></p>
+            <div class="actions">
+              <button class="btn gold" type="button" data-next>Começar surpresa</button>
+              <button class="icon-btn" type="button" data-confetti title="Soltar confete" aria-label="Soltar confete">*</button>
+            </div>
+          </div>
+
+          <aside class="side-card">
+            <h3>O que tem aqui</h3>
+            <p>Uma surpresa simples, bonita e feita em fases, para ir abrindo com calma.</p>
+            <ul class="mini-list">
+              <li><span class="dot"></span> Carta de aniversário</li>
+              <li><span class="dot"></span> Bolo com velas</li>
+              <li><span class="dot"></span> Balões para estourar</li>
+              <li><span class="dot"></span> Mensagens escondidas</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="phase" data-phase="1" aria-label="Carta">
+        <div class="stage">
+          <article class="paper">
+            <p class="kicker">Fase 2</p>
+            <h2>Uma carta curta, mas sincera.</h2>
+            <div class="letter-lines">
+              <p class="letter-line visible">Hiago, feliz aniversário. Fiz essa surpresa para deixar seu dia um pouco mais especial e para te lembrar que você é uma pessoa querida.</p>
+              <p class="letter-line">Espero que esse novo ciclo venha mais leve, mais feliz e cheio de oportunidades boas.</p>
+              <p class="letter-line">Que você tenha força para correr atrás do que quer, calma para passar pelos dias difíceis e muitos motivos para sorrir nos dias simples.</p>
+            </div>
+            <div class="actions">
+              <button class="btn gold" type="button" id="readMore">Continuar lendo</button>
+              <button class="btn secondary" type="button" data-prev>Voltar</button>
+              <button class="btn" type="button" data-next id="letterNext" disabled>Ir para o bolo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="phase" data-phase="2" aria-label="Bolo">
+        <div class="stage two-columns">
+          <div class="cake-area">
+            <div class="cake" aria-label="Bolo de aniversário com velas">
+              <div class="candles" id="candles">
+                <button class="candle" style="--stripe:#d98c8e;" type="button" aria-label="Apagar vela 1"><span class="flame"></span></button>
+                <button class="candle" style="--stripe:#f0c978;" type="button" aria-label="Apagar vela 2"><span class="flame"></span></button>
+                <button class="candle" style="--stripe:#8fc7b6;" type="button" aria-label="Apagar vela 3"><span class="flame"></span></button>
+                <button class="candle" style="--stripe:#9db5da;" type="button" aria-label="Apagar vela 4"><span class="flame"></span></button>
+                <button class="candle" style="--stripe:#d98c8e;" type="button" aria-label="Apagar vela 5"><span class="flame"></span></button>
+              </div>
+              <div class="cake-base"></div>
+              <div class="plate"></div>
+            </div>
+          </div>
+
+          <aside class="panel status-box">
+            <p class="kicker">Fase 3</p>
+            <h2>Agora faz um pedido.</h2>
+            <p id="cakeStatus">Clique nas velas para apagar uma por uma. Quando todas apagarem, a próxima fase libera.</p>
+            <div class="small-meter"><span id="candleMeter"></span></div>
+            <div class="actions">
+              <button class="btn secondary" type="button" data-prev>Voltar</button>
+              <button class="btn" type="button" data-next id="cakeNext" disabled>Ir para os balões</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="phase" data-phase="3" aria-label="Balões">
+        <div class="stage">
+          <p class="kicker">Fase 4</p>
+          <h2>Estoure os balões.</h2>
+          <p class="lead">Cada balão guarda um desejo pequeno para o novo ciclo do Hiago. Estoure todos para continuar.</p>
+
+          <div class="balloon-game" id="balloonGame">
+            <button class="pop-balloon" type="button" data-message="Mais paz nos dias comuns." style="--balloon:#d98c8e;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais risadas sem motivo." style="--balloon:#f0c978;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais saúde e descanso." style="--balloon:#8fc7b6;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais planos dando certo." style="--balloon:#9db5da;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais gente verdadeira perto." style="--balloon:#d98c8e;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais coragem para tentar." style="--balloon:#f0c978;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais momentos leves." style="--balloon:#8fc7b6;"><span></span></button>
+            <button class="pop-balloon" type="button" data-message="Mais motivos para sorrir." style="--balloon:#9db5da;"><span></span></button>
+          </div>
+
+          <div class="actions">
+            <button class="btn secondary" type="button" data-prev>Voltar</button>
+            <button class="btn" type="button" data-next id="balloonNext" disabled>Ir para as mensagens</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="phase" data-phase="4" aria-label="Mensagens">
+        <div class="stage">
+          <p class="kicker">Fase 5</p>
+          <h2>Mensagens escondidas.</h2>
+          <p class="lead">Clique em cada botão para revelar. São frases simples, mas com vontade boa por trás.</p>
+
+          <div class="reveal-grid" id="messageGrid">
+            <article class="reveal-card locked">
+              <strong>Mensagem 1</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+            <article class="reveal-card locked">
+              <strong>Mensagem 2</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+            <article class="reveal-card locked">
+              <strong>Mensagem 3</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+            <article class="reveal-card locked">
+              <strong>Mensagem 4</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+            <article class="reveal-card locked">
+              <strong>Mensagem 5</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+            <article class="reveal-card locked">
+              <strong>Mensagem 6</strong>
+              <p>Toque para revelar.</p>
+              <button class="btn secondary" type="button">Revelar</button>
+            </article>
+          </div>
+
+          <div class="actions">
+            <button class="btn secondary" type="button" data-prev>Voltar</button>
+            <button class="btn" type="button" data-next id="messageNext" disabled>Ir para o final</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="phase" data-phase="5" aria-label="Final">
+        <div class="stage final-stage">
+          <div class="final-card">
+            <p class="kicker">Fase 6</p>
+            <h2>Feliz aniversário, Hiago.</h2>
+            <p>Hiago, a surpresa termina aqui, mas o desejo continua. Que seu aniversário seja feliz de verdade, e que esse novo ano da sua vida venha cheio de paz, saúde, conquistas e pessoas que realmente queiram te ver bem.</p>
+            <p>Que hoje você coma bem, ria bastante, receba carinho e consiga sentir que esse dia é seu.</p>
+            <div class="actions" style="justify-content:center;">
+              <button class="btn gold" type="button" id="finalConfetti">Final com confete</button>
+              <button class="btn secondary" type="button" id="restart">Recomeçar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    const messages = [
+      "Hiago, feliz aniversário. Espero que hoje você consiga curtir do seu jeito, com calma, carinho e umas risadas boas pelo caminho.",
+      "Você é uma pessoa importante, e eu espero que a vida te traga muita coisa boa nesse novo ano.",
+      "Que não falte saúde, força, alegria e gente verdadeira por perto.",
+      "Que esse novo ciclo tenha dias mais leves, boas noticias e planos que finalmente saem do papel.",
+      "Que você nunca esqueça que tem gente que torce por você de verdade e fica feliz em ver você bem.",
+      "Que os dias simples tambem tenham motivos para sorrir, porque felicidade boa tambem mora nas coisas pequenas."
+    ];
+
+    const colors = ["#c99a3d", "#e8777a", "#72b8a2", "#8aa9d6", "#f2d38b"];
+    const state = {
+      phase: 0,
+      confetti: [],
+      letterLine: 1
+    };
+
+    const canvas = $("#confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    const toast = $("#toast");
+    let toastTimer = null;
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function goToPhase(index) {
+      state.phase = Math.max(0, Math.min(index, 5));
+      $$(".phase").forEach((phase, phaseIndex) => {
+        phase.classList.toggle("active", phaseIndex === state.phase);
+      });
+      $("#progressBar").style.width = `${((state.phase + 1) / 6) * 100}%`;
+      $("#phaseCount").textContent = `Fase ${state.phase + 1} de 6`;
+      burstConfetti(18, window.innerWidth / 2, 90);
+    }
+
+    function burstConfetti(amount = 80, x = window.innerWidth / 2, y = window.innerHeight * 0.24) {
+      for (let i = 0; i < amount; i += 1) {
+        state.confetti.push({
+          x,
+          y,
+          size: 5 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 8,
+          vy: -Math.random() * 8 - 2,
+          gravity: 0.16 + Math.random() * 0.08,
+          spin: Math.random() * Math.PI,
+          rotate: (Math.random() - 0.5) * 0.3,
+          life: 120 + Math.random() * 70
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      state.confetti = state.confetti.filter((piece) => piece.life > 0);
+      state.confetti.forEach((piece) => {
+        piece.x += piece.vx;
+        piece.y += piece.vy;
+        piece.vy += piece.gravity;
+        piece.spin += piece.rotate;
+        piece.life -= 1;
+
+        ctx.save();
+        ctx.translate(piece.x, piece.y);
+        ctx.rotate(piece.spin);
+        ctx.fillStyle = piece.color;
+        ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.72);
+        ctx.restore();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function spawnHeart(x, y) {
+      const heart = document.createElement("i");
+      heart.className = "click-heart";
+      heart.style.left = `${x - 7}px`;
+      heart.style.top = `${y - 7}px`;
+      heart.style.setProperty("--heart", colors[Math.floor(Math.random() * colors.length)]);
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 780);
+    }
+
+    const coverText = "Feliz aniversário, Hiago! Espero que seu dia seja leve, bonito e cheio de coisas boas de verdade. Que você receba carinho, boas risadas e aquela sensação boa de ser lembrado por quem gosta de você.";
+    let typingIndex = 0;
+
+    function typeCoverText() {
+      const target = $("#typingText");
+      if (typingIndex <= coverText.length) {
+        target.textContent = coverText.slice(0, typingIndex);
+        typingIndex += 1;
+        setTimeout(typeCoverText, 26);
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("button, a")) {
+        return;
+      }
+      spawnHeart(event.clientX, event.clientY);
+      burstConfetti(6, event.clientX, event.clientY);
+    });
+
+    $$("[data-confetti]").forEach((button) => {
+      button.addEventListener("click", () => {
+        burstConfetti(120);
+        showToast("Um pouco mais de confete para o Hiago.");
+      });
+    });
+
+    $$("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => goToPhase(state.phase + 1));
+    });
+
+    $$("[data-prev]").forEach((button) => {
+      button.addEventListener("click", () => goToPhase(state.phase - 1));
+    });
+
+    $("#readMore").addEventListener("click", () => {
+      const lines = $$(".letter-line");
+      if (state.letterLine < lines.length) {
+        lines[state.letterLine].classList.add("visible");
+        state.letterLine += 1;
+        burstConfetti(24);
+      }
+      if (state.letterLine >= lines.length) {
+        $("#readMore").disabled = true;
+        $("#readMore").textContent = "Carta aberta";
+        $("#letterNext").disabled = false;
+        showToast("Carta aberta. Agora vamos para o bolo.");
+      }
+    });
+
+    function updateCandles() {
+      const candles = $$(".candle");
+      const out = candles.filter((candle) => candle.classList.contains("out")).length;
+      $("#candleMeter").style.width = `${(out / candles.length) * 100}%`;
+      if (out < candles.length) {
+        $("#cakeStatus").textContent = `${out} de ${candles.length} velas apagadas. Continua: pedido bom merece calma.`;
+        return;
+      }
+      $("#cakeStatus").textContent = "Pedido guardado. Que ele encontre um caminho bonito.";
+      $("#cakeNext").disabled = false;
+      burstConfetti(150);
+      showToast("Todas as velas apagadas.");
+    }
+
+    $$(".candle").forEach((candle) => {
+      candle.addEventListener("click", () => {
+        if (candle.classList.contains("out")) {
+          return;
+        }
+        candle.classList.add("out");
+        burstConfetti(28);
+        updateCandles();
+      });
+    });
+
+    $$(".pop-balloon").forEach((balloon) => {
+      balloon.addEventListener("click", () => {
+        if (balloon.classList.contains("done")) {
+          return;
+        }
+        const rect = balloon.getBoundingClientRect();
+        balloon.classList.add("done");
+        burstConfetti(44, rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        const total = $$(".pop-balloon").length;
+        const done = $$(".pop-balloon.done").length;
+        if (done === total) {
+          $("#balloonNext").disabled = false;
+        showToast("Todos os balões foram estourados.");
+          burstConfetti(130);
+        }
+      });
+    });
+
+    $$(".reveal-card").forEach((card, index) => {
+      $("button", card).addEventListener("click", () => {
+        card.classList.remove("locked");
+        $("p", card).textContent = messages[index];
+        $("button", card).disabled = true;
+        $("button", card).textContent = "Revelada";
+        burstConfetti(38);
+
+        const revealed = $$(".reveal-card:not(.locked)").length;
+        if (revealed === messages.length) {
+          $("#messageNext").disabled = false;
+          showToast("Todas as mensagens foram abertas.");
+        }
+      });
+    });
+
+    $("#finalConfetti").addEventListener("click", () => {
+      burstConfetti(320, window.innerWidth / 2, window.innerHeight * 0.18);
+      showToast("Feliz aniversário, Hiago!");
+    });
+
+    $("#restart").addEventListener("click", () => {
+      resetExperience();
+      goToPhase(0);
+      burstConfetti(90);
+      showToast("Surpresa recomeçada.");
+    });
+
+    function resetExperience() {
+      state.letterLine = 1;
+      $$(".letter-line").forEach((line, index) => {
+        line.classList.toggle("visible", index === 0);
+      });
+      $("#readMore").disabled = false;
+      $("#readMore").textContent = "Continuar lendo";
+      $("#letterNext").disabled = true;
+
+      $$(".candle").forEach((candle) => candle.classList.remove("out"));
+      $("#cakeStatus").textContent = "Clique nas velas para apagar uma por uma. Quando todas apagarem, a próxima fase libera.";
+      $("#candleMeter").style.width = "0";
+      $("#cakeNext").disabled = true;
+
+      $$(".pop-balloon").forEach((balloon) => balloon.classList.remove("done"));
+      $("#balloonNext").disabled = true;
+
+      $$(".reveal-card").forEach((card) => {
+        card.classList.add("locked");
+        $("p", card).textContent = "Toque para revelar.";
+        const button = $("button", card);
+        button.disabled = false;
+        button.textContent = "Revelar";
+      });
+      $("#messageNext").disabled = true;
+    }
+
+    resizeCanvas();
+    animateConfetti();
+    typeCoverText();
+    window.addEventListener("resize", resizeCanvas);
+    setTimeout(() => burstConfetti(80), 500);
+  </script>
+</body>
+</html>
